@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - Fund Data Sync</title>
+    <link href="/datasync/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>📊 Fund Data Sync</h1>
+                <p class="version">v1.0.0</p>
+            </div>
+            <nav class="nav">
+                <a href="/datasync/" class="nav-item"><span class="icon">📈</span><span>概览仪表盘</span></a>
+                <a href="/datasync/tasks" class="nav-item"><span class="icon">⚙️</span><span>同步任务</span></a>
+                <a href="/datasync/quality" class="nav-item"><span class="icon">🎯</span><span>数据质量</span></a>
+                <a href="/datasync/alerts" class="nav-item"><span class="icon">🔔</span><span>异常告警</span></a>
+                <a href="/datasync/settings" class="nav-item active"><span class="icon">🔧</span><span>系统设置</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h2>系统设置</h2>
+            </header>
+
+            <div class="content-grid">
+                <!-- 定时任务配置 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>⏰ 定时任务配置</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label>每日净值更新</label>
+                            <span>工作日 18:00</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>历史数据回补</label>
+                            <span>每周日 02:00</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>数据质量检查</label>
+                            <span>每日 20:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 校验规则配置 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📐 校验规则配置</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label>日收益率预警阈值</label>
+                            <span>10%</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>日收益率致命阈值</label>
+                            <span>20%</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>最大缺失率</label>
+                            <span>5%</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>多源差异阈值</label>
+                            <span>0.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据源配置 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🌐 数据源配置</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label>天天基金</label>
+                            <span class="status online">✅ 启用</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>请求间隔</label>
+                            <span>0.3秒</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 系统信息 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>ℹ️ 系统信息</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label>版本</label>
+                            <span>v1.0.0</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>服务端口</label>
+                            <span>3390</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>数据库</label>
+                            <span>fundwise_backtest</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>API 文档</label>
+                            <a href="/datasync/docs" target="_blank">/datasync/docs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>🚀 快捷操作</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display: flex; gap: 12px;">
+                        <button onclick="createTask('daily_update', '手动更新')" class="btn btn-primary">立即更新净值</button>
+                        <button onclick="createTask('quality_check', '手动检查')" class="btn btn-secondary">执行质量检查</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    const API_BASE = '/datasync/api/v1';
+
+    async function createTask(type, name) {
+        try {
+            const response = await fetch(`${API_BASE}/tasks`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    task_type: type,
+                    task_name: name + ' - ' + new Date().toLocaleString('zh-CN')
+                })
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert('任务已创建！');
+                window.location.href = '/datasync/tasks';
+            } else {
+                alert('创建失败: ' + result.message);
+            }
+        } catch (error) {
+            alert('创建失败: ' + error.message);
+        }
+    }
+    </script>
+
+    <style>
+    .setting-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .setting-item:last-child {
+        border-bottom: none;
+    }
+    .setting-item label {
+        font-weight: 500;
+    }
+    .status.online {
+        color: var(--success);
+    }
+    </style>
+</body>
+</html>

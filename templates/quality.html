@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据质量 - Fund Data Sync</title>
+    <link href="/datasync/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>📊 Fund Data Sync</h1>
+                <p class="version">v1.0.0</p>
+            </div>
+            <nav class="nav">
+                <a href="/datasync/" class="nav-item"><span class="icon">📈</span><span>概览仪表盘</span></a>
+                <a href="/datasync/tasks" class="nav-item"><span class="icon">⚙️</span><span>同步任务</span></a>
+                <a href="/datasync/quality" class="nav-item active"><span class="icon">🎯</span><span>数据质量</span></a>
+                <a href="/datasync/alerts" class="nav-item"><span class="icon">🔔</span><span>异常告警</span></a>
+                <a href="/datasync/settings" class="nav-item"><span class="icon">🔧</span><span>系统设置</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h2>数据质量报告</h2>
+                <div class="actions">
+                    <select id="grade-filter" onchange="refreshQuality()">
+                        <option value="">全部等级</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                    <button onclick="refreshQuality()" class="btn btn-secondary">🔄 刷新</button>
+                </div>
+            </header>
+
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>基金代码</th>
+                                <th>基金名称</th>
+                                <th>综合得分</th>
+                                <th>质量等级</th>
+                                <th>完整性</th>
+                                <th>准确性</th>
+                                <th>一致性</th>
+                                <th>及时性</th>
+                                <th>记录数</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quality-list">
+                            <tr><td colspan="9" class="loading">加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    const API_BASE = '/datasync/api/v1';
+
+    async function refreshQuality() {
+        const grade = document.getElementById('grade-filter').value;
+        const url = grade ? `${API_BASE}/quality/scores?grade=${grade}` : `${API_BASE}/quality/scores`;
+        
+        try {
+            const response = await fetch(url);
+            const result = await response.json();
+            
+            const tbody = document.getElementById('quality-list');
+            
+            if (result.success && result.data && result.data.items.length > 0) {
+                tbody.innerHTML = result.data.items.map(item => `
+                    <tr>
+                        <td><a href="/datasync/funds/${item.fund_code}">${item.fund_code}</a></td>
+                        <td>${item.fund_name || '-'}</td>
+                        <td><strong>${item.overall_score.toFixed(1)}</strong></td>
+                        <td><span class="status-badge ${item.quality_grade}">${item.quality_grade}</span></td>
+                        <td>${item.completeness_score.toFixed(1)}</td>
+                        <td>${item.accuracy_score.toFixed(1)}</td>
+                        <td>${item.consistency_score.toFixed(1)}</td>
+                        <td>${item.timeliness_score.toFixed(1)}</td>
+                        <td>${item.nav_record_count}</td>
+                    </tr>
+                `).join('');
+            } else {
+                tbody.innerHTML = '<tr><td colspan="9" class="empty">暂无质量评分数据，请先运行质量检查任务</td></tr>';
+            }
+        } catch (error) {
+            tbody.innerHTML = '<tr><td colspan="9" class="empty">加载失败</td></tr>';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', refreshQuality);
+    </script>
+</body>
+</html>

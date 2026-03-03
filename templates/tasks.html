@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同步任务 - Fund Data Sync</title>
+    <link href="/datasync/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>📊 Fund Data Sync</h1>
+                <p class="version">v1.0.0</p>
+            </div>
+            <nav class="nav">
+                <a href="/datasync/" class="nav-item">
+                    <span class="icon">📈</span>
+                    <span>概览仪表盘</span>
+                </a>
+                <a href="/datasync/tasks" class="nav-item active">
+                    <span class="icon">⚙️</span>
+                    <span>同步任务</span>
+                </a>
+                <a href="/datasync/quality" class="nav-item">
+                    <span class="icon">🎯</span>
+                    <span>数据质量</span>
+                </a>
+                <a href="/datasync/alerts" class="nav-item">
+                    <span class="icon">🔔</span>
+                    <span>异常告警</span>
+                </a>
+                <a href="/datasync/settings" class="nav-item">
+                    <span class="icon">🔧</span>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="header">
+                <h2>同步任务管理</h2>
+                <div class="actions">
+                    <button onclick="refreshTasks()" class="btn btn-secondary">🔄 刷新</button>
+                    <button onclick="showCreateTaskModal()" class="btn btn-primary">➕ 新建任务</button>
+                </div>
+            </header>
+
+            <!-- 任务列表 -->
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>任务ID</th>
+                                <th>类型</th>
+                                <th>名称</th>
+                                <th>状态</th>
+                                <th>进度</th>
+                                <th>新增/更新</th>
+                                <th>耗时</th>
+                                <th>创建时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-list">
+                            <tr><td colspan="9" class="loading">加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 创建任务弹窗 -->
+    <div class="modal" id="create-task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建同步任务</h3>
+                <button class="close-btn" onclick="closeModal('create-task-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-task-form">
+                    <div class="form-group">
+                        <label>任务类型</label>
+                        <select name="task_type" required>
+                            <option value="daily_update">每日更新</option>
+                            <option value="quality_check">质量检查</option>
+                            <option value="backfill">历史回补</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>任务名称</label>
+                        <input type="text" name="task_name" placeholder="输入任务名称" required>
+                    </div>
+                    <div class="form-group">
+                        <label>基金代码（可选，留空则全部）</label>
+                        <input type="text" name="fund_codes" placeholder="如：000001,000002">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('create-task-modal')">取消</button>
+                        <button type="submit" class="btn btn-primary">创建并执行</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 任务详情弹窗 -->
+    <div class="modal" id="task-detail-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>任务详情</h3>
+                <button class="close-btn" onclick="closeModal('task-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="task-detail-content" class="loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const API_BASE = '/datasync/api/v1';
+
+    function formatTime(dateStr) {
+        if (!dateStr) return '-';
+        const date = new Date(dateStr);
+        return date.toLocaleString('zh-CN');
+    }
+
+    function formatDuration(seconds) {
+        if (!seconds) return '-';
+        if (seconds < 60) return seconds + '秒';
+        if (seconds < 3600) return Math.floor(seconds / 60) + '分' + (seconds % 60) + '秒';
+        return Math.floor(seconds / 3600) + '小时' + Math.floor((seconds % 3600) / 60) + '分';
+    }
+
+    async function refreshTasks() {
+        try {
+            const response = await fetch(`${API_BASE}/tasks?page_size=50`);
+            const result = await response.json();
+            
+            const tbody = document.getElementById('task-list');
+            
+            if (result.success && result.data && result.data.items.length > 0) {
+                tbody.innerHTML = result.data.items.map(task => `
+                    <tr>
+                        <td>#${task.id}</td>
+                        <td>${task.task_type}</td>
+                        <td>${task.task_name}</td>
+                        <td><span class="status-badge ${task.status}">${task.status}</span></td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="progress-bar" style="width: 80px;">
+                                    <div class="fill" style="width: ${task.progress_percent}%"></div>
+                                </div>
+                                <span>${task.progress_percent}%</span>
+                            </div>
+                        </td>
+                        <td>${task.records_inserted}/${task.records_updated}</td>
+                        <td>${formatDuration(task.duration_seconds)}</td>
+                        <td>${formatTime(task.created_at)}</td>
+                        <td>
+                            <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px;" onclick="showTaskDetail(${task.id})">详情</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } else {
+                tbody.innerHTML = '<tr><td colspan="9" class="empty">暂无任务记录</td></tr>';
+            }
+        } catch (error) {
+            console.error('加载任务失败:', error);
+            document.getElementById('task-list').innerHTML = '<tr><td colspan="9" class="empty">加载失败</td></tr>';
+        }
+    }
+
+    function showCreateTaskModal() {
+        document.getElementById('create-task-modal').classList.add('show');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+    }
+
+    async function showTaskDetail(taskId) {
+        const modal = document.getElementById('task-detail-modal');
+        const content = document.getElementById('task-detail-content');
+        
+        modal.classList.add('show');
+        content.innerHTML = '<div class="loading">加载中...</div>';
+        
+        try {
+            const response = await fetch(`${API_BASE}/tasks/${taskId}`);
+            const result = await response.json();
+            
+            if (result.success && result.data) {
+                const task = result.data;
+                content.innerHTML = `
+                    <div class="detail-grid">
+                        <div class="detail-item"><label>任务ID</label><span>#${task.id}</span></div>
+                        <div class="detail-item"><label>任务类型</label><span>${task.task_type}</span></div>
+                        <div class="detail-item"><label>任务名称</label><span>${task.task_name}</span></div>
+                        <div class="detail-item"><label>状态</label><span class="status-badge ${task.status}">${task.status}</span></div>
+                        <div class="detail-item"><label>总数</label><span>${task.total_count}</span></div>
+                        <div class="detail-item"><label>成功</label><span>${task.success_count}</span></div>
+                        <div class="detail-item"><label>失败</label><span>${task.failed_count}</span></div>
+                        <div class="detail-item"><label>插入记录</label><span>${task.records_inserted}</span></div>
+                        <div class="detail-item"><label>更新记录</label><span>${task.records_updated}</span></div>
+                        <div class="detail-item"><label>进度</label><span>${task.progress_percent}%</span></div>
+                        <div class="detail-item"><label>耗时</label><span>${formatDuration(task.duration_seconds)}</span></div>
+                        <div class="detail-item"><label>开始时间</label><span>${formatTime(task.started_at)}</span></div>
+                        <div class="detail-item"><label>完成时间</label><span>${formatTime(task.completed_at)}</span></div>
+                        <div class="detail-item"><label>创建时间</label><span>${formatTime(task.created_at)}</span></div>
+                        ${task.error_message ? `<div class="detail-item full"><label>错误信息</label><span class="error">${task.error_message}</span></div>` : ''}
+                    </div>
+                `;
+            } else {
+                content.innerHTML = '<div class="empty">加载失败</div>';
+            }
+        } catch (error) {
+            content.innerHTML = '<div class="empty">加载失败: ' + error.message + '</div>';
+        }
+    }
+
+    document.getElementById('create-task-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        
+        const data = {
+            task_type: formData.get('task_type'),
+            task_name: formData.get('task_name'),
+            fund_codes: formData.get('fund_codes') ? formData.get('fund_codes').split(',').map(s => s.trim()) : null
+        };
+        
+        try {
+            const response = await fetch(`${API_BASE}/tasks`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('任务创建成功！');
+                closeModal();
+                form.reset();
+                refreshTasks();
+            } else {
+                alert('创建失败: ' + result.message);
+            }
+        } catch (error) {
+            alert('创建失败: ' + error.message);
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', refreshTasks);
+    </script>
+
+    <style>
+    .modal-large { width: 640px; max-width: 90%; }
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+        background: var(--bg);
+        border-radius: 4px;
+    }
+    .detail-item.full { grid-column: 1 / -1; }
+    .detail-item label {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .detail-item span {
+        font-weight: 500;
+    }
+    .detail-item .error {
+        color: var(--danger);
+        word-break: break-all;
+    }
+    </style>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基金详情 - Fund Data Sync</title>
+    <link href="/datasync/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>📊 Fund Data Sync</h1>
+                <p class="version">v1.0.0</p>
+            </div>
+            <nav class="nav">
+                <a href="/datasync/" class="nav-item"><span class="icon">📈</span><span>概览仪表盘</span></a>
+                <a href="/datasync/tasks" class="nav-item"><span class="icon">⚙️</span><span>同步任务</span></a>
+                <a href="/datasync/quality" class="nav-item"><span class="icon">🎯</span><span>数据质量</span></a>
+                <a href="/datasync/alerts" class="nav-item"><span class="icon">🔔</span><span>异常告警</span></a>
+                <a href="/datasync/settings" class="nav-item"><span class="icon">🔧</span><span>系统设置</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h2>基金详情: <span id="fund-code">{{ fund_code }}</span></h2>
+                <div class="actions">
+                    <a href="/datasync/quality" class="btn btn-secondary">← 返回</a>
+                </div>
+            </header>
+
+            <!-- 基本信息 -->
+            <div class="card">
+                <div class="card-header"><h3>基本信息</h3></div>
+                <div class="card-body">
+                    <div class="info-grid" id="fund-info">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近净值 -->
+            <div class="card">
+                <div class="card-header"><h3>最近净值记录</h3></div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>单位净值</th>
+                                <th>累计净值</th>
+                                <th>日涨跌</th>
+                                <th>数据源</th>
+                                <th>校验状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nav-list">
+                            <tr><td colspan="6" class="loading">加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    const API_BASE = '/datasync/api/v1';
+    const fundCode = '{{ fund_code }}';
+
+    async function loadFundDetail() {
+        try {
+            const response = await fetch(`${API_BASE}/funds/${fundCode}`);
+            const result = await response.json();
+            
+            if (result.success && result.data) {
+                const data = result.data;
+                
+                document.getElementById('fund-info').innerHTML = `
+                    <div class="info-item"><label>基金代码</label><span>${data.fund_code}</span></div>
+                    <div class="info-item"><label>基金名称</label><span>${data.fund_name || '-'}</span></div>
+                    <div class="info-item"><label>基金类型</label><span>${data.fund_type || '-'}</span></div>
+                    <div class="info-item"><label>净值记录数</label><span>${data.nav_record_count}</span></div>
+                    <div class="info-item"><label>净值开始日期</label><span>${data.nav_start_date || '-'}</span></div>
+                    <div class="info-item"><label>净值结束日期</label><span>${data.nav_end_date || '-'}</span></div>
+                    <div class="info-item"><label>数据质量</label><span>${data.data_quality || '-'}</span></div>
+                    <div class="info-item"><label>质量评分</label><span>${data.quality_score ? data.quality_score.toFixed(1) : '-'}</span></div>
+                    <div class="info-item"><label>同步状态</label><span>${data.sync_status}</span></div>
+                    <div class="info-item"><label>最后更新</label><span>${data.last_nav_update ? new Date(data.last_nav_update).toLocaleString('zh-CN') : '-'}</span></div>
+                `;
+                
+                if (data.recent_nav && data.recent_nav.length > 0) {
+                    document.getElementById('nav-list').innerHTML = data.recent_nav.map(nav => `
+                        <tr>
+                            <td>${nav.nav_date}</td>
+                            <td>${nav.nav.toFixed(4)}</td>
+                            <td>${nav.accumulated_nav ? nav.accumulated_nav.toFixed(4) : '-'}</td>
+                            <td style="color: ${nav.daily_return >= 0 ? 'green' : 'red'}">${nav.daily_return ? (nav.daily_return * 100).toFixed(2) + '%' : '-'}</td>
+                            <td>${nav.source || '-'}</td>
+                            <td>${nav.is_validated ? '✅' : '⏳'}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    document.getElementById('nav-list').innerHTML = '<tr><td colspan="6" class="empty">暂无净值数据</td></tr>';
+                }
+            } else {
+                document.getElementById('fund-info').innerHTML = '<div class="empty">基金不存在</div>';
+            }
+        } catch (error) {
+            document.getElementById('fund-info').innerHTML = '<div class="empty">加载失败</div>';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadFundDetail);
+    </script>
+
+    <style>
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: var(--bg);
+        border-radius: 4px;
+    }
+    .info-item label {
+        color: var(--text-muted);
+    }
+    .info-item span {
+        font-weight: 500;
+    }
+    </style>
+</body>
+</html>

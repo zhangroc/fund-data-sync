@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据监控中心 - Fund Data Sync</title>
+    <link href="/datasync/static/css/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="layout">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>📊 Fund Data Sync</h1>
+                <p class="version">v1.0.0</p>
+            </div>
+            <nav class="nav">
+                <a href="/datasync/" class="nav-item active">
+                    <span class="icon">📈</span>
+                    <span>概览仪表盘</span>
+                </a>
+                <a href="/datasync/tasks" class="nav-item">
+                    <span class="icon">⚙️</span>
+                    <span>同步任务</span>
+                </a>
+                <a href="/datasync/quality" class="nav-item">
+                    <span class="icon">🎯</span>
+                    <span>数据质量</span>
+                </a>
+                <a href="/datasync/alerts" class="nav-item">
+                    <span class="icon">🔔</span>
+                    <span>异常告警</span>
+                </a>
+                <a href="/datasync/settings" class="nav-item">
+                    <span class="icon">🔧</span>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="http://localhost" target="_blank" class="link">→ FundWise</a>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="header">
+                <h2>概览仪表盘</h2>
+                <div class="actions">
+                    <button onclick="refreshDashboard()" class="btn btn-secondary">🔄 刷新</button>
+                    <button onclick="showCreateTaskModal()" class="btn btn-primary">➕ 新建任务</button>
+                </div>
+            </header>
+
+            <!-- 统计卡片 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="total-funds">-</div>
+                        <div class="stat-label">基金总数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="total-nav">-</div>
+                        <div class="stat-label">净值记录</div>
+                    </div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="excellent-count">-</div>
+                        <div class="stat-label">优质数据</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="today-updated">-</div>
+                        <div class="stat-label">今日更新</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-grid">
+                <!-- 数据质量分布 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>数据质量分布</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quality-bars">
+                            <div class="quality-bar excellent">
+                                <span class="label">Excellent (≥90分)</span>
+                                <div class="bar">
+                                    <div class="fill" id="excellent-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="count" id="excellent-pct">0%</span>
+                            </div>
+                            <div class="quality-bar good">
+                                <span class="label">Good (70-89分)</span>
+                                <div class="bar">
+                                    <div class="fill" id="good-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="count" id="good-pct">0%</span>
+                            </div>
+                            <div class="quality-bar fair">
+                                <span class="label">Fair (50-69分)</span>
+                                <div class="bar">
+                                    <div class="fill" id="fair-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="count" id="fair-pct">0%</span>
+                            </div>
+                            <div class="quality-bar poor">
+                                <span class="label">Poor (<50分)</span>
+                                <div class="bar">
+                                    <div class="fill" id="poor-bar" style="width: 0%"></div>
+                                </div>
+                                <span class="count" id="poor-pct">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 同步任务状态 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>同步任务状态</h3>
+                        <a href="/tasks" class="link">查看全部 →</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="task-stats" id="task-stats">
+                            <div class="task-stat">
+                                <span class="dot running"></span>
+                                <span>运行中</span>
+                                <strong id="running-count">0</strong>
+                            </div>
+                            <div class="task-stat">
+                                <span class="dot success"></span>
+                                <span>今日成功</span>
+                                <strong id="success-count">0</strong>
+                            </div>
+                            <div class="task-stat">
+                                <span class="dot warning"></span>
+                                <span>部分成功</span>
+                                <strong id="partial-count">0</strong>
+                            </div>
+                            <div class="task-stat">
+                                <span class="dot failed"></span>
+                                <span>失败</span>
+                                <strong id="failed-count">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 最近告警 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>最近告警</h3>
+                        <a href="/alerts" class="link">查看全部 →</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert-list" id="alert-list">
+                            <div class="loading">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据源状态 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>数据源状态</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="source-list" id="source-list">
+                            <div class="loading">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近任务 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>最近同步任务</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>任务ID</th>
+                                <th>类型</th>
+                                <th>名称</th>
+                                <th>状态</th>
+                                <th>进度</th>
+                                <th>新增/更新</th>
+                                <th>耗时</th>
+                                <th>创建时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-tasks">
+                            <tr><td colspan="8" class="loading">加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 创建任务弹窗 -->
+    <div class="modal" id="create-task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建同步任务</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-task-form">
+                    <div class="form-group">
+                        <label>任务类型</label>
+                        <select name="task_type" required>
+                            <option value="daily_update">每日更新</option>
+                            <option value="quality_check">质量检查</option>
+                            <option value="backfill">历史回补</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>任务名称</label>
+                        <input type="text" name="task_name" placeholder="输入任务名称" required>
+                    </div>
+                    <div class="form-group">
+                        <label>基金代码（可选，留空则全部）</label>
+                        <input type="text" name="fund_codes" placeholder="如：000001,000002">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+                        <button type="submit" class="btn btn-primary">创建并执行</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/datasync/static/js/dashboard.js"></script>
+</body>
+</html>
