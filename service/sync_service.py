@@ -7,6 +7,13 @@ from decimal import Decimal
 import json
 import asyncio
 
+class DecimalEncoder(json.JSONEncoder):
+    """自定义 JSON 编码器，支持 Decimal 类型"""
+    def default(self, obj):
+        if isinstance(obj, Decimal):
+            return float(obj)
+        return super().default(obj)
+
 from sqlalchemy import text
 from repository.database import get_async_db
 from fetcher.multi_source import MultiSourceFetcher
@@ -378,7 +385,7 @@ class SyncService:
                 'overall': float(score['overall_score']),
                 'grade': score['quality_grade'],
                 'anomaly': score.get('fatal_count', 0) + score.get('error_count', 0),
-                'details': json.dumps(score)
+                'details': json.dumps(score, cls=DecimalEncoder)
             })
     
     async def _update_task_progress(self, task_id: int, stats: Dict):
@@ -409,5 +416,5 @@ class SyncService:
                 (validation_type, fund_code, validation_level, status, rule_name, remarks)
                 VALUES ('daily_sync_summary', 'ALL', 'info', 'pass', 'sync_complete', :remarks)
             """), {
-                'remarks': json.dumps(stats)
+                'remarks': json.dumps(stats, cls=DecimalEncoder)
             })

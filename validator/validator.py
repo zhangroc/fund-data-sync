@@ -361,11 +361,11 @@ class QualityScorer:
             quality_grade = 'poor'
         
         return {
-            'completeness_score': Decimal(str(completeness_score)),
-            'accuracy_score': Decimal(str(accuracy_score)),
-            'consistency_score': Decimal(str(consistency_score)),
-            'timeliness_score': Decimal(str(timeliness_score)),
-            'overall_score': overall_score,
+            'completeness_score': float(completeness_score),
+            'accuracy_score': float(accuracy_score),
+            'consistency_score': float(consistency_score),
+            'timeliness_score': float(timeliness_score),
+            'overall_score': float(overall_score),
             'quality_grade': quality_grade,
             'fatal_count': fatal_count,
             'error_count': error_count,

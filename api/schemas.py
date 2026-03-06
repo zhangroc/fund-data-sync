@@ -4,7 +4,7 @@ API 响应模型
 from datetime import date, datetime
 from decimal import Decimal
 from typing import List, Optional, Any, Generic, TypeVar
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_serializer
 
 T = TypeVar('T')
 
@@ -14,6 +14,27 @@ class ResponseModel(BaseModel, Generic[T]):
     success: bool = True
     message: str = ""
     data: Optional[T] = None
+    
+    @field_serializer('data')
+    def serialize_data(self, value):
+        """序列化 data 字段，处理 Decimal 和 datetime"""
+        if value is None:
+            return None
+        return self._serialize_value(value)
+    
+    def _serialize_value(self, obj):
+        """递归序列化值"""
+        if isinstance(obj, Decimal):
+            return float(obj)
+        elif isinstance(obj, (date, datetime)):
+            return obj.isoformat()
+        elif isinstance(obj, dict):
+            return {k: self._serialize_value(v) for k, v in obj.items()}
+        elif isinstance(obj, (list, tuple)):
+            return [self._serialize_value(item) for item in obj]
+        elif hasattr(obj, '__dict__'):
+            return {k: self._serialize_value(v) for k, v in obj.__dict__.items()}
+        return obj
 
 
 class DashboardStatsResponse(BaseModel):
@@ -39,8 +60,11 @@ class TaskResponse(BaseModel):
     total_count: int
     success_count: int
     failed_count: int
+    skipped_count: int = 0
     records_inserted: int
     records_updated: int
+    records_failed: int = 0
+    validation_errors: int = 0
     progress_percent: float
     started_at: Optional[datetime] = None
     completed_at: Optional[datetime] = None

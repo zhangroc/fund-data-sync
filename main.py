@@ -7,10 +7,13 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
+from fastapi.encoders import jsonable_encoder
+from decimal import Decimal
 import uvicorn
 
 from config.settings import settings
 from routes.api import router as api_router
+from routes.repair import router as repair_router
 from repository.database import async_engine
 from scheduler.task_scheduler import init_scheduler
 
@@ -75,6 +78,7 @@ async def static_css(file_name: str):
 
 # API 路由
 app.include_router(api_router, prefix="/api/v1")
+app.include_router(repair_router, prefix="/api/v1/repair")
 
 
 # ==================== 页面路由 ====================

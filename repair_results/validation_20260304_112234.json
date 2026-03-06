@@ -1,0 +1,609 @@
+{
+  "total_funds": 1494,
+  "excellent": 14,
+  "good": 1405,
+  "fair": 35,
+  "poor": 40,
+  "need_repair": [
+    {
+      "fund_code": "001386",
+      "fund_name": "天弘弘运宝货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 56,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001391",
+      "fund_name": "天弘弘运宝货币B",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 58,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001401",
+      "fund_name": "德邦如意货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 17,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001477",
+      "fund_name": "泰康薪意保货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 10,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001478",
+      "fund_name": "泰康薪意保货币B",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 8,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001526",
+      "fund_name": "鑫元安鑫宝A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 18,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失11天，缺失率9.9%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001527",
+      "fund_name": "鑫元安鑫宝B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 20,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失11天，缺失率9.9%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001529",
+      "fund_name": "天弘云商宝",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 42,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001621",
+      "fund_name": "国金金腾通货币C",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 19,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001624",
+      "fund_name": "兴业添天盈货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 42,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001625",
+      "fund_name": "兴业添天盈货币B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 40,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001666",
+      "fund_name": "鹏华添利宝货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 37,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001669",
+      "fund_name": "诺安聚鑫宝货币C",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 42,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001697",
+      "fund_name": "大成恒丰宝货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 9,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001698",
+      "fund_name": "大成恒丰宝货币B",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 4,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001699",
+      "fund_name": "大成恒丰宝货币E",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 5,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001812",
+      "fund_name": "嘉实货币E",
+      "score": 49.1,
+      "grade": "poor",
+      "fatal_count": 4,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001826",
+      "fund_name": "国寿安保增金宝货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 41,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001842",
+      "fund_name": "九泰日添金货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 48,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001843",
+      "fund_name": "九泰日添金货币B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 44,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001867",
+      "fund_name": "诺安聚鑫宝货币D",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 46,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001870",
+      "fund_name": "前海开源货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 82,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001871",
+      "fund_name": "前海开源货币B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 77,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001893",
+      "fund_name": "华宝添益B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 34,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001894",
+      "fund_name": "宏利活期友货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 36,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001895",
+      "fund_name": "宏利活期友货币B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 35,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001909",
+      "fund_name": "创金合信货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 49,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001916",
+      "fund_name": "新沃通宝A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 14,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001925",
+      "fund_name": "兴业鑫天盈货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 41,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001926",
+      "fund_name": "兴业鑫天盈货币B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 38,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001929",
+      "fund_name": "华夏收益宝货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 5,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001930",
+      "fund_name": "华夏收益宝货币B",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 5,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001931",
+      "fund_name": "国寿安保鑫钱包货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 42,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001937",
+      "fund_name": "兴银现金增利货币",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 37,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001973",
+      "fund_name": "光大保德信耀钱包货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 38,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001981",
+      "fund_name": "富国收益宝交易型货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 11,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001982",
+      "fund_name": "富国收益宝交易型货币B",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 10,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001987",
+      "fund_name": "东方金元宝货币A",
+      "score": 43.5,
+      "grade": "poor",
+      "fatal_count": 16,
+      "error_count": 0,
+      "issues": [
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001991",
+      "fund_name": "农银天天利货币A",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 49,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    },
+    {
+      "fund_code": "001992",
+      "fund_name": "农银天天利货币B",
+      "score": 40.5,
+      "grade": "poor",
+      "fatal_count": 46,
+      "error_count": 1,
+      "issues": [
+        "high_missing_ratio: 数据缺失27天，缺失率21.3%",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常",
+        "abnormal_return: 日收益率异常"
+      ]
+    }
+  ],
+  "validation_errors": [],
+  "duration": 27
+}

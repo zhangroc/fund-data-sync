@@ -106,8 +106,8 @@ async def get_tasks(
         
         result = await db.execute(text(f"""
             SELECT id, task_type, task_name, status, total_count, success_count, failed_count,
-                   records_inserted, records_updated, started_at, completed_at, duration_seconds,
-                   error_message, created_at
+                   skipped_count, records_inserted, records_updated, records_failed, validation_errors,
+                   started_at, completed_at, duration_seconds, error_message, created_at
             FROM data_sync_task
             WHERE {where}
             ORDER BY created_at DESC
@@ -128,14 +128,17 @@ async def get_tasks(
                 total_count=total_count,
                 success_count=success_count,
                 failed_count=row[6] or 0,
-                records_inserted=row[7] or 0,
-                records_updated=row[8] or 0,
+                skipped_count=row[7] or 0,
+                records_inserted=row[8] or 0,
+                records_updated=row[9] or 0,
+                records_failed=row[10] or 0,
+                validation_errors=row[11] or 0,
                 progress_percent=round(progress, 1),
-                started_at=row[9],
-                completed_at=row[10],
-                duration_seconds=row[11],
-                error_message=row[12],
-                created_at=row[13]
+                started_at=row[12],
+                completed_at=row[13],
+                duration_seconds=row[14],
+                error_message=row[15],
+                created_at=row[16]
             ))
         
         total_pages = (total + page_size - 1) // page_size
@@ -156,8 +159,8 @@ async def get_task_detail(task_id: int):
         result = await db.execute(
             text("""
                 SELECT id, task_type, task_name, status, total_count, success_count, failed_count,
-                       records_inserted, records_updated, started_at, completed_at, duration_seconds,
-                       error_message, created_at
+                       skipped_count, records_inserted, records_updated, records_failed, validation_errors,
+                       started_at, completed_at, duration_seconds, error_message, created_at
                 FROM data_sync_task WHERE id = :id
             """),
             {'id': task_id}
@@ -179,14 +182,17 @@ async def get_task_detail(task_id: int):
             total_count=total_count,
             success_count=success_count,
             failed_count=row[6] or 0,
-            records_inserted=row[7] or 0,
-            records_updated=row[8] or 0,
+            skipped_count=row[7] or 0,
+            records_inserted=row[8] or 0,
+            records_updated=row[9] or 0,
+            records_failed=row[10] or 0,
+            validation_errors=row[11] or 0,
             progress_percent=round(progress, 1),
-            started_at=row[9],
-            completed_at=row[10],
-            duration_seconds=row[11],
-            error_message=row[12],
-            created_at=row[13]
+            started_at=row[12],
+            completed_at=row[13],
+            duration_seconds=row[14],
+            error_message=row[15],
+            created_at=row[16]
         ))
 
 @router.post("/tasks", response_model=ResponseModel[TaskResponse])
@@ -214,8 +220,8 @@ async def create_task(request: CreateTaskRequest, background_tasks: BackgroundTa
         result2 = await db.execute(
             text("""
                 SELECT id, task_type, task_name, status, total_count, success_count, failed_count,
-                       records_inserted, records_updated, started_at, completed_at, duration_seconds,
-                       error_message, created_at
+                       skipped_count, records_inserted, records_updated, records_failed, validation_errors,
+                       started_at, completed_at, duration_seconds, error_message, created_at
                 FROM data_sync_task WHERE id = :id
             """),
             {'id': task_id}
@@ -235,14 +241,17 @@ async def create_task(request: CreateTaskRequest, background_tasks: BackgroundTa
                 total_count=row[4] or 0,
                 success_count=row[5] or 0,
                 failed_count=row[6] or 0,
-                records_inserted=row[7] or 0,
-                records_updated=row[8] or 0,
+                skipped_count=row[7] or 0,
+                records_inserted=row[8] or 0,
+                records_updated=row[9] or 0,
+                records_failed=row[10] or 0,
+                validation_errors=row[11] or 0,
                 progress_percent=0,
-                started_at=row[9],
-                completed_at=row[10],
-                duration_seconds=row[11],
-                error_message=row[12],
-                created_at=row[13]
+                started_at=row[12],
+                completed_at=row[13],
+                duration_seconds=row[14],
+                error_message=row[15],
+                created_at=row[16]
             )
         )
 
@@ -276,6 +285,9 @@ async def execute_task(task_id: int, request: CreateTaskRequest):
         
         # 更新任务状态
         async with get_async_db() as db:
+            error_msg = result.get('error')
+            if error_msg and not isinstance(error_msg, str):
+                error_msg = str(error_msg)
             await db.execute(text("""
                 UPDATE data_sync_task
                 SET status = :status, completed_at = NOW(), duration_seconds = :duration,
@@ -285,7 +297,7 @@ async def execute_task(task_id: int, request: CreateTaskRequest):
                 'id': task_id,
                 'status': result.get('status', 'success'),
                 'duration': result.get('duration', 0),
-                'error': result.get('error')
+                'error': error_msg
             })
             
     except Exception as e:

@@ -261,31 +261,185 @@
     </script>
 
     <style>
-    .modal-large { width: 640px; max-width: 90%; }
+    .modal-large { 
+        width: 800px; 
+        max-width: 95%; 
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    /* 任务头部 */
+    .task-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 8px;
+        color: white;
+        margin-bottom: 20px;
+    }
+    
+    .header-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .header-stat .stat-label {
+        font-size: 12px;
+        opacity: 0.9;
+    }
+    
+    .header-stat .stat-value {
+        font-size: 18px;
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+    
+    /* 统计卡片网格 */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    
+    .stat-card {
+        background: var(--bg);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        border: 1px solid var(--border);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .stat-card.warning {
+        border-color: var(--warning);
+        background: linear-gradient(135deg, var(--bg) 0%, rgba(255, 193, 7, 0.1) 100%);
+    }
+    
+    .stat-card.success {
+        border-color: var(--success);
+        background: linear-gradient(135deg, var(--bg) 0%, rgba(76, 175, 80, 0.1) 100%);
+    }
+    
+    .stat-icon {
+        font-size: 32px;
+        line-height: 1;
+    }
+    
+    .stat-content {
+        flex: 1;
+    }
+    
+    .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.2;
+    }
+    
+    .stat-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 4px;
+    }
+    
+    .stat-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 6px;
+        opacity: 0.8;
+    }
+    
+    /* 详情区块 */
+    .detail-section {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+    }
+    
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .section-title::before {
+        content: '';
+        width: 4px;
+        height: 18px;
+        background: var(--primary);
+        border-radius: 2px;
+    }
+    
+    /* 详情网格 */
     .detail-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
+    
     .detail-item {
         display: flex;
         flex-direction: column;
         gap: 4px;
-        padding: 8px;
-        background: var(--bg);
-        border-radius: 4px;
+        padding: 12px;
+        background: var(--bg-secondary);
+        border-radius: 8px;
     }
+    
     .detail-item.full { grid-column: 1 / -1; }
+    
     .detail-item label {
         font-size: 12px;
         color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
+    
     .detail-item span {
         font-weight: 500;
+        color: var(--text);
+        font-size: 14px;
     }
-    .detail-item .error {
+    
+    .detail-item .text-danger {
         color: var(--danger);
+    }
+    
+    /* 错误框 */
+    .error-box {
+        background: rgba(244, 67, 54, 0.1);
+        border: 1px solid var(--danger);
+        border-radius: 8px;
+        padding: 16px;
+        color: var(--danger);
+        font-family: monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: pre-wrap;
         word-break: break-all;
+    }
+    
+    /* 响应式 */
+    @media (max-width: 768px) {
+        .modal-large { width: 100%; }
+        .stats-grid { grid-template-columns: 1fr; }
+        .detail-grid { grid-template-columns: 1fr; }
+        .task-header { flex-direction: column; gap: 12px; text-align: center; }
     }
     </style>
 </body>
